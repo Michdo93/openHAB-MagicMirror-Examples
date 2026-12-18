@@ -37,9 +37,9 @@ Die Dateien in `openhab-conf/` gehören in die gleichnamigen Ordner von openHAB
 |---|---|---|
 | 4 | `kapitel04_testumgebung` | MagicMirror² installieren und starten, erste `config.js` |
 | 5 | `kapitel05_openhab` | REST API prüfen (curl), Verbindung mit dem nodejs-openhab-rest-client |
-| 6 | `kapitel06_module` | die vier openHAB-Module installieren, Positionen |
+| 6 | `kapitel06_module` | die vier openHAB-Module installieren, Positionen, Hochformat per CSS |
 | 7 | `kapitel07_items` | MMM-openHAB-Items: Items anzeigen und schalten |
-| 8 | `kapitel08_grundriss` | MMM-openHAB-Floorplan mit eigenem Grundriss (SVG) |
+| 8 | `kapitel08_grundriss` | MMM-openHAB-Floorplan mit eigenem Grundriss (SVG), Geräte und Hilfsraster |
 | 9 | `kapitel09_quickwatch` | MMM-openHAB-QuickWatch: Warnungen auf einen Blick |
 | 10 | `kapitel10_remote` | MMM-openHAB-Remote: openHAB steuert den Spiegel |
 | 11 | `kapitel11_modulaufbau` | MMM-Hallo – Aufbau eines Moduls |
@@ -49,8 +49,9 @@ Die Dateien in `openhab-conf/` gehören in die gleichnamigen Ordner von openHAB
 | 15 | `kapitel15_profile_openhab` | Profile in openHAB: Licht und Musik |
 | 16 | `kapitel16_sprache` | Sprachsteuerung mit MMM-Voice-Offline |
 | 17 | `kapitel17_gesichter` | Gesichtserkennung mit MMM-Face-Gesture |
-| 18 | `kapitel18_gesten` | Gesten und MMM-pages |
-| 21 | `kapitel21_betrieb` | pm2-Autostart, Bildschirm drehen und schalten, Updates, Sicherung, fertige Konfiguration |
+| 18 | `kapitel18_gesten` | Gesten und MMM-pages, Gesten schalten openHAB-Items |
+| 19 | `kapitel19_anpassen` | Wetter, Nachrichten, Kalender; Items auf zwei Seiten; eigenes Wake Word, Sprachbefehle, Gesten |
+| 22 | `kapitel22_betrieb` | pm2-Autostart, Bildschirm drehen und schalten, Updates, Sicherung, fertige Konfiguration |
 | – | `openhab-conf` | Items, Regeln und Sitemap für den Spiegel |
 
 ## Verwendete Module

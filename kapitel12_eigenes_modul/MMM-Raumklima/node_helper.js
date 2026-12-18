@@ -1,6 +1,6 @@
 /* MMM-Raumklima – node_helper: Verbindung zu openHAB mit nodejs-openhab-rest-client
  *  - beim Start: alle Items einmal lesen
- *  - danach: Ereignisstrom (SSE) offen halten und jede Änderung weitergeben
+ *  - danach: Eventstream (SSE) offen halten und jede Änderung weitergeben
  *  - Klick auf das Gerät: sendCommand
  */
 const NodeHelper = require("node_helper");
@@ -53,7 +53,7 @@ module.exports = NodeHelper.create({
     }
   },
 
-  // Ereignisstrom offen halten; bricht er ab, nach einer Pause neu verbinden
+  // Eventstream offen halten; bricht er ab, nach einer Pause neu verbinden
   async beobachten (id) {
     const raum = this.raeume[id];
     const themen = raum.namen.map((n) => `openhab/items/${n}/statechanged`).join(",");

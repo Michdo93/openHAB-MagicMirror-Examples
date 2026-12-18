@@ -1,0 +1,10 @@
+/* Hochformat ohne Drehen im Betriebssystem: die ganze Seite um 90° drehen.
+ * Inhalt in ~/MagicMirror/config/custom.css einfügen. Der Bildschirm bleibt im System
+ * quer, hängt aber hochkant: seine linke Kante ist oben. Hängt er andersherum,
+ * die Zeile transform ersetzen durch:  transform: rotate(90deg) translateY(-100%); */
+body {
+  width: calc(100vh - var(--gap-body-top) - var(--gap-body-bottom));
+  height: calc(100vw - var(--gap-body-left) - var(--gap-body-right));
+  transform: rotate(-90deg) translateX(-100%);
+  transform-origin: top left;
+}

@@ -7,13 +7,13 @@ H="Authorization: Bearer ${SECRET_OPENHAB_TOKEN}"
 T="Content-Type: text/plain"
 LAMPE="$OPENHAB_URL/rest/items/Wohnzimmer_Deckenlampe_Schalter"
 
-echo "1) Zustand lesen"
+echo "1) State lesen"
 curl -s -H "$H" "$LAMPE/state"; echo
 
-echo "2) Befehl senden (sendCommand)"
+echo "2) Command senden (sendCommand)"
 curl -s -o /dev/null -w "HTTP %{http_code}\n" -X POST -H "$H" -H "$T" --data "ON" "$LAMPE"
 
-echo "3) Ereignisse empfangen (SSE, 3 Sekunden)"
+echo "3) Events empfangen (SSE, 3 Sekunden)"
 ( sleep 1; curl -s -o /dev/null -X POST -H "$H" -H "$T" --data "OFF" "$LAMPE" ) &
 curl -s -N -m 3 -H "$H" \
   "$OPENHAB_URL/rest/events?topics=openhab/items/Wohnzimmer_Deckenlampe_Schalter/*" \

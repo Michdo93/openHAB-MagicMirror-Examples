@@ -1,5 +1,5 @@
 // Dieselbe Verbindung, die die MMM-openHAB-Module im node_helper nutzen:
-// nodejs-openhab-rest-client – Zustand lesen, Befehl senden, Ereignisse empfangen.
+// nodejs-openhab-rest-client – State lesen, Command senden, Events empfangen.
 // Aufruf im Repo-Ordner: node --env-file=config.env kapitel05_openhab/verbindung_testen.mjs
 import { OpenHABClient, Items, Events, iterSSEEvents } from "nodejs-openhab-rest-client";
 
@@ -10,7 +10,7 @@ const items = new Items(client);
 const lampe = "Wohnzimmer_Deckenlampe_Schalter";
 
 const vorher = await items.getItemState(lampe);
-console.log("Zustand:", vorher);
+console.log("State:", vorher);
 const anders = vorher === "ON" ? "OFF" : "ON";
 
 const strom = await new Events(client).getEvents(`openhab/items/${lampe}/statechanged`);
@@ -20,7 +20,7 @@ setTimeout(() => items.sendCommand(lampe, vorher), 1500);   // … und nach 1,5 
 let anzahl = 0;
 for await (const ereignis of iterSSEEvents(strom)) {
   const { value, oldValue } = ereignis.payload;
-  console.log(`Ereignis: ${ereignis.topic}  ${oldValue} → ${value}`);
+  console.log(`Event: ${ereignis.topic}  ${oldValue} → ${value}`);
   if (++anzahl === 2) break;
 }
 strom.abort();
