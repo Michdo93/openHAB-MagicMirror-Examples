@@ -1,0 +1,14 @@
+{
+  "name": "openhab-magicmirror-examples",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Beispiele zum Buch „openHAB & MagicMirror²“",
+  "type": "commonjs",
+  "scripts": {
+    "verbindung": "node --env-file=config.env kapitel05_openhab/verbindung_testen.mjs"
+  },
+  "dependencies": {
+    "nodejs-openhab-rest-client": "^3.0.1",
+    "nodejs-openhab-test-suite": "^3.0.1"
+  }
+}

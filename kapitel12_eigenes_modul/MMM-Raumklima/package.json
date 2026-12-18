@@ -1,0 +1,16 @@
+{
+  "name": "mmm-raumklima",
+  "version": "1.0.0",
+  "description": "MagicMirror²-Modul aus dem Buch „openHAB & MagicMirror²“: Raumklima mit Ampel und Gerät",
+  "main": "MMM-Raumklima.js",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "nodejs-openhab-rest-client": "^3.0.1"
+  },
+  "devDependencies": {
+    "nodejs-openhab-test-suite": "^3.0.1"
+  }
+}

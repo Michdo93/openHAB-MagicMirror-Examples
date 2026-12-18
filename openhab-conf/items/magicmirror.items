@@ -1,0 +1,33 @@
+// Items für den Spiegel – nach $OPENHAB_CONF/items/ kopieren
+// Setzt openHAB-Virtual-Smart-Home voraus:
+// https://github.com/Michdo93/openHAB-Virtual-Smart-Home
+
+// ---- MMM-openHAB-Remote: openHAB steuert den Spiegel ----
+Group    gSpiegel             "MagicMirror"                          ["Screen"]
+Switch   Spiegel_Anzeige      "Spiegel Anzeige"            (gSpiegel) ["Switch", "Power"]
+String   Spiegel_Seite        "Spiegel Seite [%s]"         (gSpiegel)
+    { commandDescription=""[options="morgen=Morgen,haus=Haus,abend=Abend"] }
+String   Spiegel_Meldung      "Spiegel Meldung [%s]"       (gSpiegel)
+Dimmer   Spiegel_Helligkeit   "Spiegel Helligkeit [%d %%]" (gSpiegel)
+    ["Control", "Brightness"]
+Switch   Spiegel_Neuladen     "Spiegel neu laden"          (gSpiegel)
+    { expire="5s,command=OFF" }
+Switch   Spiegel_Online       "Spiegel online"             (gSpiegel) ["Status"]
+DateTime Spiegel_Beruehrung   "Letzte Berührung [%1$tH:%1$tM:%1$tS]" (gSpiegel)
+    ["Status", "Timestamp"]
+
+// ---- Der Spiegel meldet: Profil, Person, Geste, Sprache (Remote ab 1.1.0) ----
+String   Spiegel_Profil       "Spiegel Profil [%s]"        (gSpiegel)
+    { commandDescription=""[options="default=Standard,anna=Anna,ben=Ben"] }
+String   Spiegel_Person       "Vor dem Spiegel [%s]"       (gSpiegel) ["Status"]
+String   Spiegel_Geste        "Letzte Geste [%s]"          (gSpiegel) ["Status"]
+String   Spiegel_Sprache      "Letzter Sprachbefehl [%s]"  (gSpiegel) ["Status"]
+
+// ---- Badlicht für die Profil-Beispiele (im virtuellen Haus gibt es kein Badlicht) ----
+Group    gBad_Licht           "Badlicht"                   (gVH_Bad)  ["Lightbulb"]
+Dimmer   Bad_Licht            "Badlicht [%d %%]"           (gBad_Licht)
+    ["Control", "Brightness"]
+Dimmer   Bad_Licht_Farbe      "Badlicht Farbtemperatur [%d %%]" (gBad_Licht)
+    ["Control", "ColorTemperature"]
+String   Bad_Licht_Szene      "Badlicht Szene [%s]"        (gBad_Licht)
+    { commandDescription=""[options="aus=Aus,normal=Normal,anna=Anna,ben=Ben,nacht=Nacht"] }

@@ -1,0 +1,21 @@
+sitemap spiegel label="Spiegel" {
+    Frame label="Spiegel steuern" {
+        Switch    item=Spiegel_Anzeige
+        Selection item=Spiegel_Seite
+        Slider    item=Spiegel_Helligkeit
+        Switch    item=Spiegel_Neuladen
+        Selection item=Spiegel_Profil
+    }
+    Frame label="Der Spiegel meldet" {
+        Text item=Spiegel_Online
+        Text item=Spiegel_Person
+        Text item=Spiegel_Geste
+        Text item=Spiegel_Sprache
+        Text item=Spiegel_Beruehrung
+    }
+    Frame label="Badlicht" {
+        Selection item=Bad_Licht_Szene
+        Slider    item=Bad_Licht
+        Slider    item=Bad_Licht_Farbe
+    }
+}

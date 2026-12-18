@@ -1,0 +1,86 @@
+// Regeln für den Spiegel – nach $OPENHAB_CONF/rules/ kopieren
+
+// Kapitel 10: Der Spiegel zeigt nur etwas an, wenn jemand in der Diele ist
+rule "Spiegel folgt Präsenz"
+when
+    Item Diele_Praesenz changed
+then
+    Spiegel_Anzeige.sendCommand(if (Diele_Praesenz.state == ON) ON else OFF)
+end
+
+// Kapitel 10: Klingeln erscheint als Meldung auf dem Spiegel
+rule "Klingel auf dem Spiegel"
+when
+    Item Diele_Klingel_Taster changed to ON
+then
+    Spiegel_Meldung.sendCommand("Es hat geklingelt")
+end
+
+// Kapitel 10: morgens die Morgen-Seite, abends die Abend-Seite
+rule "Spiegel Tagesseite"
+when
+    Time cron "0 0 6 * * ?" or
+    Time cron "0 0 18 * * ?"
+then
+    Spiegel_Seite.sendCommand(if (now.getHour < 12) "morgen" else "abend")
+end
+
+// Kapitel 15: Lichtszenen im Bad
+rule "Badlicht Szene"
+when
+    Item Bad_Licht_Szene received command
+then
+    // Helligkeit und Farbtemperatur in Prozent (0 = kalt, 100 = warm)
+    switch (receivedCommand.toString) {
+        case "anna":  { Bad_Licht.sendCommand(60)  Bad_Licht_Farbe.sendCommand(80) }
+        case "ben":   { Bad_Licht.sendCommand(100) Bad_Licht_Farbe.sendCommand(20) }
+        case "nacht": { Bad_Licht.sendCommand(10)  Bad_Licht_Farbe.sendCommand(100) }
+        case "aus":   { Bad_Licht.sendCommand(0) }
+        default:      { Bad_Licht.sendCommand(80)  Bad_Licht_Farbe.sendCommand(50) }
+    }
+end
+
+// Kapitel 15: Profil am Spiegel → Licht im Bad und Musik
+rule "Profil am Spiegel"
+when
+    Item Spiegel_Profil changed
+then
+    val profil = Spiegel_Profil.state.toString
+    switch (profil) {
+        case "anna": {
+            Bad_Licht_Szene.sendCommand("anna")
+            Wohnzimmer_Soundsystem_Sender.sendCommand("Annas Morgen-Playlist")
+            Wohnzimmer_Soundsystem_Player.sendCommand(PLAY)
+        }
+        case "ben": {
+            Bad_Licht_Szene.sendCommand("ben")
+            Wohnzimmer_Soundsystem_Sender.sendCommand("Bens Workout-Mix")
+            Wohnzimmer_Soundsystem_Player.sendCommand(PLAY)
+        }
+        default: {
+            Bad_Licht_Szene.sendCommand("normal")
+            Wohnzimmer_Soundsystem_Player.sendCommand(PAUSE)
+        }
+    }
+    logInfo("spiegel", "Profil " + profil + " aktiv")
+end
+
+// Kapitel 15: Nachts das Nachtlicht statt der Profilszene
+rule "Nachtlicht im Bad"
+when
+    Item Spiegel_Person changed
+then
+    if (now.getHour >= 23 || now.getHour < 6) {
+        if (Spiegel_Person.state.toString != "niemand") Bad_Licht_Szene.sendCommand("nacht")
+        else Bad_Licht_Szene.sendCommand("aus")
+    }
+end
+
+// Kapitel 18: Daumen hoch schaltet die Deckenlampe um
+rule "Geste Daumen hoch"
+when
+    Item Spiegel_Geste received update THUMBS_UP
+then
+    Wohnzimmer_Deckenlampe_Schalter.sendCommand(
+        if (Wohnzimmer_Deckenlampe_Schalter.state == ON) OFF else ON)
+end

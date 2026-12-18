@@ -1,0 +1,43 @@
+.raumklima {
+  text-align: left;
+  min-width: 15em;
+}
+
+.raumklima .wert {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  line-height: 1.6em;
+}
+
+.raumklima .label {
+  flex: 1;
+  color: #999;
+}
+
+/* Ampel: ein kleiner Punkt – Farbe sparsam, Helligkeit zählt */
+.raumklima .punkt {
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: #555;
+}
+.raumklima .gut .punkt { background: #6c6; }
+.raumklima .maessig .punkt { background: #fc3; }
+.raumklima .schlecht .punkt { background: #f55; }
+
+.raumklima .hinweis {
+  margin-top: 0.3em;
+  color: #fc3;
+}
+.raumklima .hinweis.schlecht { color: #f55; }
+
+.raumklima .geraet {
+  margin-top: 0.5em;
+  padding: 0.2em 0.6em;
+  border: 1px solid #555;
+  border-radius: 0.4em;
+  display: inline-block;
+  cursor: pointer;
+}
+.raumklima .geraet.an { border-color: #fff; }

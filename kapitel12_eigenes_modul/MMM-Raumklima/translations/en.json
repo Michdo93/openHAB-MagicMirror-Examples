@@ -1,0 +1,13 @@
+{
+  "TEMPERATUR": "Temperature",
+  "FEUCHTE": "Humidity",
+  "CO2": "CO₂",
+  "AN": "on",
+  "AUS": "off",
+  "OFFLINE": "No connection to openHAB",
+  "Zu warm": "Too warm",
+  "Zu kalt": "Too cold",
+  "Lüften oder entfeuchten": "Ventilate or dehumidify",
+  "Zu trocken": "Too dry",
+  "Lüften": "Ventilate"
+}

@@ -1,0 +1,8 @@
+# Zugangsdaten – nie ins Repository
+config.env
+.env
+# Abhängigkeiten und Testausgaben
+node_modules/
+raumklima.png
+test-results/
+*.log
